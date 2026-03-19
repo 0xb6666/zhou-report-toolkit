@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周报不用愁 · 完整工具包</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; line-height: 1.7; }
+  .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; }
+  .header h1 { font-size: 2em; margin-bottom: 8px; }
+  .header p { opacity: 0.9; font-size: 1.1em; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .card { background: white; border-radius: 12px; padding: 28px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card h2 { color: #667eea; font-size: 1.2em; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #f0f0f0; }
+  .card h3 { color: #444; font-size: 1em; margin: 20px 0 10px; }
+  .steps { background: #f8f9ff; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .step { display: flex; align-items: flex-start; margin: 10px 0; }
+  .step-num { background: #667eea; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: bold; flex-shrink: 0; margin-right: 10px; margin-top: 2px; }
+  .template-box { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; margin: 12px 0; font-family: "Courier New", monospace; font-size: 0.88em; white-space: pre-wrap; line-height: 1.8; }
+  .prompt-box { background: #fff8f0; border: 1px solid #ffd89b; border-radius: 8px; padding: 16px; margin: 12px 0; font-family: "Courier New", monospace; font-size: 0.88em; white-space: pre-wrap; line-height: 1.8; }
+  .tab-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab { cursor: pointer; padding: 6px 16px; border-radius: 20px; background: #f0f0f0; font-size: 0.9em; border: none; transition: all 0.2s; }
+  .tab.active, .tab:hover { background: #667eea; color: white; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .tool-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+  .tool-card { flex: 1; min-width: 180px; background: #f8f9ff; border-radius: 8px; padding: 14px; border-left: 3px solid #667eea; }
+  .tool-card h4 { color: #667eea; margin-bottom: 6px; }
+  .tool-card a { color: #667eea; text-decoration: none; font-size: 0.9em; }
+  .faq-item { margin: 16px 0; }
+  .faq-q { font-weight: bold; color: #667eea; margin-bottom: 4px; }
+  .faq-a { color: #555; }
+  .tag { display: inline-block; background: #667eea; color: white; font-size: 0.75em; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th { background: #667eea; color: white; padding: 10px; text-align: left; font-size: 0.9em; }
+  td { padding: 10px; border-bottom: 1px solid #f0f0f0; font-size: 0.9em; }
+  tr:nth-child(even) td { background: #f8f8f8; }
+  .copy-btn { float: right; background: #667eea; color: white; border: none; border-radius: 6px; padding: 4px 12px; font-size: 0.8em; cursor: pointer; margin-top: -4px; }
+  .copy-btn:hover { background: #5a6fd6; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5em; } .tool-row { flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>周报不用愁</h1>
+  <p>5分钟写完周报 · 5套岗位模板 · AI一键生成</p>
+</div>
+
+<div class="container">
+
+  <!-- 使用说明 -->
+  <div class="card">
+    <h2>如何使用（5步）</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div>每天下班前，在下方"每日记录表"填一行（<strong>30秒</strong>）</div></div>
+      <div class="step"><div class="step-num">2</div><div>周五把这5条记录复制出来</div></div>
+      <div class="step"><div class="step-num">3</div><div>选对应岗位的 <strong>AI Prompt</strong>（第三部分），把记录粘贴进去</div></div>
+      <div class="step"><div class="step-num">4</div><div>发给 <strong>Kimi / 豆包 / 文心一言</strong>（国内免费，不需要VPN）</div></div>
+      <div class="step"><div class="step-num">5</div><div>复制初稿，微调2分钟，发出去 ✅</div></div>
+    </div>
+    <p style="color:#888;font-size:0.9em;margin-top:12px">不想用AI？直接用第一部分的<strong>填空式模板</strong>，5分钟填完也能用。</p>
+  </div>
+
+  <!-- 填空式模板 -->
+  <div class="card">
+    <h2>一、填空式周报模板（无需AI，直接填）</h2>
+    <p style="color:#888;font-size:0.9em;margin-bottom:16px">选对应岗位，把 ___ 替换成你的内容，删掉不适用的行</p>
+
+    <div class="tab-container">
+      <button class="tab active" onclick="showTab('t1','tpl')">通用版</button>
+      <button class="tab" onclick="showTab('t2','tpl')">销售/BD版</button>
+      <button class="tab" onclick="showTab('t3','tpl')">运营版</button>
+      <button class="tab" onclick="showTab('t4','tpl')">研发/技术版</button>
+      <button class="tab" onclick="showTab('t5','tpl')">管理/项目版</button>
+    </div>
+
+    <div id="t1" class="tab-content tpl active">
+      <button class="copy-btn" onclick="copyText('t1-content')">复制</button>
+      <div class="template-box" id="t1-content">【本周完成】
+① 完成了___，结果是___
+② 完成了___，进度达到___%
+③ 配合___完成了___
+
+【进展中】
+• ___项目，目前进度___%，预计___（日期）完成
+• ___事项，已推进到___阶段
+
+【遇到的问题】
+• ___（问题描述），目前的解决思路是___
+（本周无问题则填：本周推进顺利，无明显阻碍）
+
+【下周计划】
+① ___（具体任务），目标：___
+② ___（具体任务），目标：___
+③ 配合___推进___</div>
+    </div>
+
+    <div id="t2" class="tab-content tpl">
+      <button class="copy-btn" onclick="copyText('t2-content')">复制</button>
+      <div class="template-box" id="t2-content">【本周业绩】
+• 拜访/联系客户：__个（目标__个，完成率__%）
+• 新增线索：__条
+• 本周成交：__单，金额__元
+• 累计本月业绩：__元（目标__元，完成率__%）
+
+【重点客户跟进】
+• __客户：目前处于___阶段，下一步___，预计___（日期）结果
+• __客户：目前处于___阶段，下一步___，预计___（日期）结果
+
+【需要支持】
+• ___（需要的资源/协助）
+
+【下周重点3件事】
+① __（具体）
+② __（具体）
+③ __（具体）</div>
+    </div>
+
+    <div id="t3" class="tab-content tpl">
+      <button class="copy-btn" onclick="copyText('t3-content')">复制</button>
+      <div class="template-box" id="t3-content">【本周核心数据】
+• 流量：___（环比上周 ↑/↓ __%）
+• 转化率：__%（上周__%）
+• ___（其他核心指标）：___（环比 ↑/↓ __%）
+
+数据变化原因：___
+
+【本周执行内容】
+• 活动/内容：___，结果：___
+• 活动/内容：___，结果：___
+
+【异常情况】
+___（如无异常：本周数据正常，无异常情况）
+
+【下周排期】
+• ___（日期）：___（具体活动/任务）
+• ___（日期）：___（具体活动/任务）
+• ___（日期）：___（具体活动/任务）</div>
+    </div>
+
+    <div id="t4" class="tab-content tpl">
+      <button class="copy-btn" onclick="copyText('t4-content')">复制</button>
+      <div class="template-box" id="t4-content">【本周完成】
+• ___（功能/模块名）：已完成，状态___
+• ___（功能/模块名）：已完成，已提测/已上线
+
+【测试/上线情况】
+• ___版本：___（日期）上线，运行___（正常/有bug待修）
+（无上线则填：本周无上线，均为开发阶段）
+
+【遇到的技术问题】
+• 问题：___
+  解决方式：___
+（无问题则填：本周开发顺利，无明显技术阻碍）
+
+【下周计划】
+• ___（任务名），预计___（日期）完成
+• ___（任务名），预计___（日期）完成
+• 配合测试/产品推进___</div>
+    </div>
+
+    <div id="t5" class="tab-content tpl">
+      <button class="copy-btn" onclick="copyText('t5-content')">复制</button>
+      <div class="template-box" id="t5-content">【项目整体进度】
+• ___项目：整体进度___%，当前处于___阶段
+• ___项目：整体进度___%，当前处于___阶段
+
+【本周推进事项】
+• ___（项目/任务）：完成了___，产出___
+• ___（项目/任务）：推进了___，结论___
+
+【风险与阻碍】
+• ___风险：影响是___，应对方案___
+（无风险则填：本周各项目推进正常，无明显风险）
+
+【需要协调的资源】
+• 需要___部门/人 协助___，时间节点___
+
+【下周关键节点】
+• ___（日期）：___，负责人：___，交付物：___
+• ___（日期）：___，负责人：___，交付物：___</div>
+    </div>
+  </div>
+
+  <!-- AI Prompt -->
+  <div class="card">
+    <h2>二、AI Prompt 模板（配合Kimi/豆包/文心一言）</h2>
+    <p style="color:#888;font-size:0.9em;margin-bottom:16px">复制Prompt → 粘贴到AI对话框 → 把 [粘贴记录] 替换成你本周的工作备忘 → 发送</p>
+
+    <div class="tab-container">
+      <button class="tab active" onclick="showTab('p1','pmt')">通用版</button>
+      <button class="tab" onclick="showTab('p2','pmt')">销售/BD版</button>
+      <button class="tab" onclick="showTab('p3','pmt')">运营版</button>
+      <button class="tab" onclick="showTab('p4','pmt')">研发/技术版</button>
+      <button class="tab" onclick="showTab('p5','pmt')">管理/项目版</button>
+    </div>
+
+    <div id="p1" class="tab-content pmt active">
+      <button class="copy-btn" onclick="copyText('p1-content')">复制</button>
+      <div class="prompt-box" id="p1-content">你是一位专业的职场写作助手。
+根据我本周的工作记录，帮我写一份简洁有力的周报。
+
+要求：
+- 格式：本周完成 / 进展中 / 遇到的问题 / 下周计划
+- 风格：简洁专业，每项1-2句话，不废话
+- 突出亮点：数字/结果/推进的事项优先展示
+- 字数：200-300字
+
+我的本周记录：
+[粘贴你的工作记录]</div>
+    </div>
+
+    <div id="p2" class="tab-content pmt">
+      <button class="copy-btn" onclick="copyText('p2-content')">复制</button>
+      <div class="prompt-box" id="p2-content">你是一位销售团队的写作助手。
+根据以下销售工作记录，写一份周报，重点突出数字成果。
+
+要求：
+- 优先展示：拜访客户数/跟进线索数/成交数/本周业绩
+- 进行中的商机：客户名称+当前阶段+预计成交时间
+- 问题与支持：需要资源/需要协助的具体事项
+- 下周重点：3件最重要的事
+- 字数：250字以内，领导能30秒看完
+
+本周工作记录：
+[粘贴记录]</div>
+    </div>
+
+    <div id="p3" class="tab-content pmt">
+      <button class="copy-btn" onclick="copyText('p3-content')">复制</button>
+      <div class="prompt-box" id="p3-content">你是内容/运营团队的写作助手。
+根据以下工作记录，写一份运营周报。
+
+要求：
+- 数据先行：本周关键指标（流量/转化/GMV/涨粉数等）
+- 对比上周：有增长就写涨幅，有下降要说原因
+- 执行的活动/内容：简述结果
+- 异常情况：有就写，没有则跳过
+- 下周排期：具体计划，不要模糊描述
+
+本周工作记录：
+[粘贴记录]</div>
+    </div>
+
+    <div id="p4" class="tab-content pmt">
+      <button class="copy-btn" onclick="copyText('p4-content')">复制</button>
+      <div class="prompt-box" id="p4-content">你是技术团队的写作助手。
+根据以下工作记录，写一份技术周报。
+
+要求：
+- 本周完成：功能/模块名称 + 简要说明（不要技术细节）
+- 测试/上线情况：进度状态
+- 技术问题：遇到什么、如何解决的（1-2句）
+- 下周计划：具体任务名称 + 预计完成时间
+- 风格：让非技术的领导也能看懂
+
+本周工作记录：
+[粘贴记录]</div>
+    </div>
+
+    <div id="p5" class="tab-content pmt">
+      <button class="copy-btn" onclick="copyText('p5-content')">复制</button>
+      <div class="prompt-box" id="p5-content">你是项目管理助手。
+根据以下工作记录，写一份项目进展周报。
+
+要求：
+- 项目整体进度：百分比或里程碑状态
+- 本周推进事项：按项目/任务分列
+- 风险与阻碍：有就写，附解决方案
+- 资源需求：需要协调的人/事/物
+- 下周关键节点：时间+负责人+交付物
+- 字数：300字以内
+
+本周工作记录：
+[粘贴记录]</div>
+    </div>
+  </div>
+
+  <!-- 每日记录表 -->
+  <div class="card">
+    <h2>三、每日30秒记录表</h2>
+    <p style="color:#888;font-size:0.9em;margin-bottom:12px">每天下班前填一行，周五把5天内容复制给AI，秒出周报</p>
+    <table>
+      <tr><th>日期</th><th>今天完成了什么（一句话）</th><th>在推进的事（进度%）</th><th>遇到问题</th><th>明天要做</th></tr>
+      <tr><td>周一</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>周二</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>周三</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>周四</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>周五</td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <p style="color:#888;font-size:0.85em;margin-top:8px">提示：用手机备忘录记也行，格式不重要，每天写一句话就够了</p>
+  </div>
+
+  <!-- 免费AI工具 -->
+  <div class="card">
+    <h2>四、国内免费AI工具（不需要VPN）</h2>
+    <div class="tool-row">
+      <div class="tool-card">
+        <h4>Kimi（推荐）</h4>
+        <p style="font-size:0.9em;color:#555;">长文理解最强，周报效果最好</p>
+        <a href="https://kimi.moonshot.cn" target="_blank">kimi.moonshot.cn</a>
+      </div>
+      <div class="tool-card">
+        <h4>豆包（字节）</h4>
+        <p style="font-size:0.9em;color:#555;">速度快，手机用很方便</p>
+        <a href="https://doubao.com" target="_blank">doubao.com</a>
+      </div>
+      <div class="tool-card">
+        <h4>文心一言（百度）</h4>
+        <p style="font-size:0.9em;color:#555;">稳定，国内访问最快</p>
+        <a href="https://yiyan.baidu.com" target="_blank">yiyan.baidu.com</a>
+      </div>
+    </div>
+    <div class="steps" style="margin-top:16px">
+      <div class="step"><div class="step-num">1</div><div>打开上面任意一个网站，手机号注册即可</div></div>
+      <div class="step"><div class="step-num">2</div><div>复制本页对应岗位的Prompt</div></div>
+      <div class="step"><div class="step-num">3</div><div>把你的工作记录粘贴到 [粘贴记录] 位置</div></div>
+      <div class="step"><div class="step-num">4</div><div>发送 → 等10秒 → 复制生成的周报</div></div>
+      <div class="step"><div class="step-num">5</div><div>微调2分钟（改成自己的语气），发出去</div></div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card">
+    <h2>五、常见问题</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Q：必须用AI吗？</div>
+      <div class="faq-a">不必须。直接用第一部分的填空模板，5分钟填完发出去，完全不需要AI。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：AI写的被领导发现怎么办？</div>
+      <div class="faq-a">先用AI生成，再用自己的语气微调2分钟，读一遍觉得像自己说的就行。大多数人反馈AI写出来比自己写的逻辑更清晰。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：我的工作比较复杂，Prompt够用吗？</div>
+      <div class="faq-a">5套覆盖了大部分岗位。如果不合用，在购买平台留言说你的具体岗位，我帮你定制一套。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：不会用Notion / 没有软件怎么办？</div>
+      <div class="faq-a">用手机备忘录或便签记也完全OK，只要每天写一句话，周五复制粘贴给AI就行。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：每周只有一种岗位的Prompt吗？</div>
+      <div class="faq-a">5套都可以用，根据你的岗位选最接近的，或者混搭。</div>
+    </div>
+
+    <div style="margin-top:20px;padding:16px;background:#f8f9ff;border-radius:8px;text-align:center;color:#666;font-size:0.9em;">
+      有问题请在购买平台留言，我看到就回复 ✅
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id, group) {
+  document.querySelectorAll('.tab-content.' + group).forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).innerText;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      btn.textContent = '已复制!';
+      setTimeout(() => btn.textContent = '复制', 1500);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = event.target;
+    btn.textContent = '已复制!';
+    setTimeout(() => btn.textContent = '复制', 1500);
+  }
+}
+</script>
+
+</body>
+</html>
